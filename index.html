@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sing for Joy – Roulette Lagu Natal</title>
+<meta name="claude:search" content="Roulette lagu Natal bertema poster Sing for Joy dari Renewal Community Church. Roda berlampu berisi 25 lagu Natal, putar untuk memilih satu lagu secara acak. Daftar lagu bisa ditambah dan dihapus. Mirip wheel of names bernuansa pohon Natal berlampu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ead8;--ink:#2a1a12;--red:#b5202e;--gold:#e8b04a;--cream:#f8efdc;--panel:rgba(10,26,15,.74);color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#eadfc7;--panel:rgba(6,18,10,.82)}}
+:root[data-theme="dark"]{--paper:#eadfc7;--panel:rgba(6,18,10,.82)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#0f2415;color:var(--cream);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.serif{font-family:"Playfair Display",Georgia,serif}
+.paper{position:relative;z-index:2;color:var(--ink);padding:18px 22px 0;background:radial-gradient(rgba(120,90,40,.07) 1px,transparent 1.5px) 0 0/5px 5px,var(--paper)}
+.paper .in{max-width:1040px;margin:0 auto;padding-bottom:34px}
+.wave{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:80px;display:block}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.88rem}
+.brand b{display:block;font:900 1.3rem/1 "Playfair Display",Georgia,serif}
+.brand small{font-size:.6rem;font-weight:700}
+.mono{font:900 3rem/1 "Playfair Display",Georgia,serif}
+@media (max-width:620px){.top .mid{display:none}}
+h1{margin:6px 0 0;font:900 1em/.88 "Playfair Display",Georgia,serif;letter-spacing:-.02em}
+.pt{display:inline-block;padding-bottom:.1em;color:#1f3a24;background:
+radial-gradient(circle at 22% 26%,#ffd877 0 7%,transparent 8%),radial-gradient(circle at 68% 58%,#ffcf5a 0 6%,transparent 7%),radial-gradient(circle at 42% 84%,#ffe3a0 0 5%,transparent 6%),radial-gradient(circle at 86% 22%,#ffd877 0 5%,transparent 6%),
+linear-gradient(135deg,#b5202e 0%,#1f4a2c 36%,#0f2415 68%,#2a2559 100%);-webkit-background-clip:text;background-clip:text}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.pt{color:transparent;-webkit-text-fill-color:transparent}}
+.sing{font-size:clamp(4rem,15vw,9rem)}.for{font-size:clamp(1.8rem,6vw,3.6rem);margin:0 .1em}
+.joy{display:block;font-size:clamp(5rem,19vw,12rem);margin:-.06em 0 0 clamp(40px,24vw,280px)}
+.info{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-end;margin-top:4px}
+.quote{font-size:.8rem;max-width:34ch;transform:rotate(-4deg);transform-origin:left bottom}
+.quote p{margin:0 0 6px}
+.ev{color:var(--red);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;line-height:1.15}
+.ev .a{font-size:clamp(1.5rem,4.2vw,2.2rem)}.ev .b{font-size:clamp(1.05rem,3vw,1.45rem)}
+.ev .t{display:block;font-style:normal;font-size:clamp(2.4rem,7vw,3.6rem);margin-top:6px}
+.photo{position:relative;margin-top:-1px;padding:96px 22px 28px;background:
+radial-gradient(circle at 10% 24%,rgba(255,206,100,.55),transparent 7%),radial-gradient(circle at 24% 50%,rgba(255,214,130,.45),transparent 5%),radial-gradient(circle at 82% 30%,rgba(255,200,90,.4),transparent 9%),radial-gradient(circle at 90% 78%,rgba(255,206,100,.45),transparent 7%),
+linear-gradient(115deg,#41366f 0%,#c76a52 26%,#26482c 52%,#0f2415 100%)}
+.grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.wheelbox{position:relative;width:100%;max-width:560px;aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.pointer{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--gold);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));z-index:2}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.spin{background:var(--red);color:var(--cream);border:2px solid var(--gold);border-radius:999px;padding:12px 44px;font:italic 700 1.4rem "Playfair Display",Georgia,serif;box-shadow:0 0 22px rgba(232,176,74,.35)}
+.spin:disabled{opacity:.5;cursor:not-allowed}
+.result{width:100%;max-width:560px;min-height:100px;background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 20px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.result small{font-size:.82rem;opacity:.75}
+.result strong{color:var(--red);font:italic 700 clamp(1.4rem,4.5vw,2.1rem)/1.15 "Playfair Display",Georgia,serif;overflow-wrap:anywhere}
+.result.hit{box-shadow:0 0 0 3px var(--gold),0 0 34px rgba(232,176,74,.6)}
+.panel{background:var(--panel);border:1px solid rgba(232,176,74,.35);border-radius:18px;padding:20px;backdrop-filter:blur(6px)}
+.panel h2{font:italic 700 1.4rem "Playfair Display",Georgia,serif;margin:0 0 12px;color:var(--gold)}
+form{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;color:var(--cream);background:rgba(255,255,255,.09);border:1px solid rgba(248,239,220,.3);border-radius:10px;padding:10px 12px}
+input::placeholder{color:rgba(248,239,220,.55)}
+.add{background:var(--gold);color:#3b1d0a;border:0;border-radius:10px;padding:10px 16px;font-weight:700}
+.hint{opacity:.75;font-size:.82rem;margin:8px 0 12px}
+ul{list-style:none;margin:0;padding:0;max-height:360px;overflow-y:auto}
+li{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid rgba(248,239,220,.14)}
+li:last-child{border-bottom:0}
+li .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.5)}
+li .t{flex:1;overflow-wrap:anywhere;font-size:.93rem}
+li button{background:none;border:0;color:rgba(248,239,220,.6);font-size:1.05rem;padding:4px 8px;border-radius:8px}
+li button:hover{color:var(--gold)}
+.empty{opacity:.75;padding:12px 0}
+.opts{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
+.clear{background:none;border:1px solid rgba(248,239,220,.35);color:var(--cream);border-radius:10px;padding:6px 12px;font-size:.84rem}
+.result audio{width:100%;height:38px;margin-top:10px}
+.result .lnk{margin-top:8px;color:var(--red);font-weight:700;font-size:.88rem}
+.files{margin-top:16px;border-top:1px solid rgba(248,239,220,.2);padding-top:14px}
+.filebtn{position:relative;display:inline-block;background:rgba(232,176,74,.18);color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.86rem;cursor:pointer}
+.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.filebtn:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.mrow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.mrow button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;font:inherit;font-size:.88rem}
+.setrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.88rem}
+.panel select{font:inherit;color:var(--cream);background:rgba(255,255,255,.09);border:1px solid rgba(248,239,220,.3);border-radius:8px;padding:4px 8px}
+.panel option{color:#12301b}
+.foot{max-width:1040px;margin:30px auto 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem}
+.foot .v{text-align:right;max-width:38ch;font-family:"Playfair Display",Georgia,serif;font-size:.85rem}
+@media (max-width:620px){.foot .v{text-align:left}}
+</style>
+</head>
+<body>
+<header class="paper">
+  <div class="in">
+    <div class="top">
+      <div class="brand"><b>Renewal</b><small>Community Church</small></div>
+      <div class="mid">Renewal community church present</div>
+      <div class="mono" aria-hidden="true">R</div>
+    </div>
+    <h1 aria-label="Sing for Joy"><span class="pt sing">Sing</span><span class="pt for">for</span><span class="pt joy">Joy</span></h1>
+    <div class="info">
+      <div class="quote">
+        <p>Come, let us sing for joy to the Lord; let us shout aloud to the Rock of our salvation.”</p>
+        <p>-Psalm 95:1 NIV</p>
+      </div>
+      <div class="ev"><span class="a">Christmas Service</span><br><span class="b">25 Dec. Mal Ciputra Lt.5</span><span class="t">10.30</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0H1440V24C1120,96 700,6 0,70Z" fill="#f3ead8"/></svg>
+</header>
+<main class="photo">
+  <div class="grid">
+    <div class="stage">
+      <div class="wheelbox">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="cv" role="img" aria-label="Roda berisi daftar lagu Natal"></canvas>
+      </div>
+      <button class="spin" id="spin">Putar roda</button>
+      <div class="result" id="result" aria-live="polite"><small>Lagu terpilih akan muncul di sini.</small></div>
+    </div>
+    <div class="panel">
+      <h2>Daftar lagu (<span id="count">0</span>)</h2>
+      <form id="f">
+        <input type="text" id="inp" placeholder="Tambah judul lagu" maxlength="80" autocomplete="off" aria-label="Judul lagu">
+        <button class="add" type="submit">Tambah</button>
+      </form>
+      <p class="hint">Tempel beberapa judul sekaligus, satu lagu per baris, dan semuanya masuk daftar.</p>
+      <ul id="list"></ul>
+      <div class="files"><label class="filebtn"><input type="file" id="aud" accept="audio/*" multiple> Pilih file audio lagu</label><p class="hint" id="audhint"></p><div class="setrow"><label class="chk"><input type="checkbox" id="ch" checked> Putar bagian chorus saja</label><select id="cl" aria-label="Lama potongan chorus"><option value="15">15 detik</option><option value="25">25 detik</option><option value="35">35 detik</option></select></div><p class="hint">Chorus dicari otomatis dari bagian lagu yang paling bertenaga, jadi bisa meleset. Kalau meleset, tekan “Tandai chorus dari posisi ini” saat lagu sudah di bagian chorus, dan pilihanmu diingat.</p></div>
+      <div class="opts">
+        <label class="chk"><input type="checkbox" id="rm"> Keluarkan lagu dari roda setelah terpilih</label>
+        <button class="clear" id="clear" type="button">Hapus semua</button>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div>@gbirenewal<br>@radiance.community</div>
+    <div class="v">This is how God showed his love among us: He sent his one and only Son into the world that we might live through him.”<br>- 1 John 4:9 NIV</div>
+  </div>
+</main>
+<script>
+(function(){
+  var KEY="sing-for-joy-roulette-v1", TAU=Math.PI*2, MAX=40;
+  var PAL=[{bg:"#b5202e",fg:"#f8efdc"},{bg:"#f3ead8",fg:"#8f1823"},{bg:"#1f4a2c",fg:"#f8efdc"},{bg:"#e8b04a",fg:"#3b1d0a"}];
+  var DEFAULTS=["Malam Kudus","Hai Dunia Gembira","Joy to the World","Silent Night","Hark the Herald","O Come All Ye Faithful","Jingle Bells","Gloria","Mari Semua Nyanyi Halleluya","Seorang Anak tlah Lahir","Dari Pulau dan Benua","Sing For Joy","Natal Dihatiku","White Christmas","Angels We Have Heard On High","Let it Snow","Go tell it on the mountain","Rudolph the Red Nose Reindeer","Little Drummer Boy","We Wish You a Merry Christmas","Feliz Navidad","Dia Lahir untuk Kami","Santa Clause is Coming to town","Noel","Do you wanna build a Snowman"];
+  var songs=[], rot=0, spinning=false, removeAfter=false, clearTimer=null;
+  var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+  var $list=document.getElementById("list"), $count=document.getElementById("count"), $res=document.getElementById("result");
+  var $spin=document.getElementById("spin"), $inp=document.getElementById("inp"), $rm=document.getElementById("rm"), $clear=document.getElementById("clear");
+  var IDLE="<small>Lagu terpilih akan muncul di sini.</small>";
+  var au=document.createElement("audio"), SILENT="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAAAA", lib=[], $aud=document.getElementById("aud"), $ah=document.getElementById("audhint");
+  au.controls=true; au.preload="auto";
+  var chorusOn=true, clen=25, cStart=0, cEnd=0, tok=0, pend={}, $ch=document.getElementById("ch"), $cl=document.getElementById("cl");
+  function fmt(s){s=Math.floor(s); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+  function analyze(rec){
+    return rec.blob.arrayBuffer().then(function(buf){
+      var AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
+      return new Promise(function(ok,no){ac.decodeAudioData(buf,ok,no);}).then(function(ab){
+        try{ac.close();}catch(e){}
+        var d=ab.getChannelData(0), blk=Math.floor(ab.sampleRate*0.5), n=Math.floor(d.length/blk), e=[], i, j, s;
+        for(i=0;i<n;i++){s=0; for(j=i*blk;j<(i+1)*blk;j+=16)s+=d[j]*d[j]; e.push(s);}
+        var W=40, lo=Math.floor(n*0.12), hi=n-W-Math.floor(n*0.08);
+        if(hi<=lo)return 0;
+        var cur=0, best, bi=lo;
+        for(i=lo;i<lo+W;i++)cur+=e[i];
+        best=cur;
+        for(i=lo+1;i<=hi;i++){cur+=e[i+W-1]-e[i-1]; if(cur>best){best=cur; bi=i;}}
+        return Math.max(0,Math.floor(bi*0.5)-1);
+      });
+    });
+  }
+  function ensure(rec){
+    if(rec.start!=null)return Promise.resolve(rec.start);
+    return pend[rec.name]||(pend[rec.name]=analyze(rec).then(function(s){rec.start=s; rec.auto=true; putLib([rec]); return s;},function(){rec.start=30; rec.auto=true; return 30;}));
+  }
+  function analyzeAll(){var q=lib.filter(function(r){return r.start==null;}); (function next(i){if(i>=q.length)return; ensure(q[i]).then(function(){next(i+1);});})(0);}
+  au.addEventListener("timeupdate",function(){
+    if(!cEnd)return; var ct=au.currentTime;
+    if(ct>=cEnd){au.pause(); au.volume=1; cEnd=0;} else if(ct>cEnd-1.5){au.volume=Math.max(0,(cEnd-ct)/1.5);}
+  });
+  function playHit(rec,sm){
+    var my=++tok; au.volume=1; au.src=URL.createObjectURL(rec.blob); $res.appendChild(au);
+    var row=document.createElement("div"), st=document.createElement("small"), mk=document.createElement("button");
+    row.className="mrow"; mk.type="button"; mk.className="lnk"; mk.textContent="Tandai chorus dari posisi ini"; mk.style.display=chorusOn?"":"none";
+    row.appendChild(st); row.appendChild(mk); $res.appendChild(row);
+    function label(){st.textContent=chorusOn?("Chorus mulai "+fmt(cStart)+(rec.auto?" (otomatis)":" (manual)")):"Memutar lagu penuh";}
+    mk.addEventListener("click",function(){rec.start=Math.floor(au.currentTime); rec.auto=false; cStart=rec.start; cEnd=cStart+clen; au.volume=1; putLib([rec]); label();});
+    function begin(){
+      if(my!==tok)return;
+      cStart=chorusOn?(rec.start||0):0;
+      au.onloadedmetadata=function(){
+        au.onloadedmetadata=null; if(cStart>au.duration-5)cStart=0;
+        try{au.currentTime=cStart;}catch(e){}
+        cEnd=chorusOn?cStart+clen:0; label();
+        var pp=au.play(); if(pp&&pp.catch)pp.catch(function(){sm.textContent="Lagu terpilih - tekan play untuk memutar";});
+      };
+      au.load();
+    }
+    if(chorusOn&&rec.start==null){st.textContent="Mencari bagian chorus…"; ensure(rec).then(begin);} else begin();
+  }
+  $ch.addEventListener("change",function(){chorusOn=$ch.checked; save();});
+  $cl.addEventListener("change",function(){clen=+$cl.value||25; save();});
+  function nz(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"");}
+  function findFor(t){var sn=nz(t); if(sn.length<3)return null; for(var i=0;i<lib.length;i++){var k=lib[i].kn; if(k===sn||k.indexOf(sn)>=0||(k.length>=4&&sn.indexOf(k)>=0))return lib[i];} return null;}
+  function idb(cb){try{var q=indexedDB.open("sfj-audio",1); q.onupgradeneeded=function(){q.result.createObjectStore("f",{keyPath:"name"});}; q.onsuccess=function(){cb(q.result);}; q.onerror=function(){};}catch(e){}}
+  function loadLib(){idb(function(db){try{var r=db.transaction("f").objectStore("f").getAll(); r.onsuccess=function(){lib=r.result||[]; render(); analyzeAll();};}catch(e){}});}
+  function putLib(items){idb(function(db){try{var os=db.transaction("f","readwrite").objectStore("f"); items.forEach(function(x){os.put(x);});}catch(e){}});}
+  function hint(){var m=songs.filter(function(s){return findFor(s);}).length; $ah.textContent=lib.length?(lib.length+" file audio dimuat, "+m+" dari "+songs.length+" lagu punya audio."):"Pilih file audio (mp3, m4a, dll.) dari perangkatmu. Nama file dicocokkan dengan judul lagu, dan lagu yang terpilih langsung diputar.";}
+  $aud.addEventListener("change",function(){var items=[]; Array.prototype.forEach.call($aud.files,function(f){items.push({name:f.name,blob:f,kn:nz(f.name.replace(/\.[a-z0-9]{2,5}$/i,""))});}); items.forEach(function(it){lib=lib.filter(function(x){return x.name!==it.name;}); lib.push(it);}); putLib(items); $aud.value=""; render(); analyzeAll();});
+
+  function load(){
+    try{var raw=localStorage.getItem(KEY); if(raw){var s=JSON.parse(raw); if(s&&Array.isArray(s.songs)){songs=s.songs.slice(0,MAX).map(String); removeAfter=!!s.removeAfter; chorusOn=s.chorus!==false; clen=s.clen||25; return;}}}catch(e){}
+    songs=DEFAULTS.slice();
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({songs:songs,removeAfter:removeAfter,chorus:chorusOn,clen:clen}));}catch(e){}}
+  function pal(i,n){var k=i%4; if(i===n-1&&n>1&&k===0)k=2; return PAL[k];}
+
+  function star(x,y,ro,ri,fill){
+    ctx.beginPath();
+    for(var i=0;i<10;i++){var r=i%2?ri:ro, ang=-Math.PI/2+i*Math.PI/5; ctx[i?"lineTo":"moveTo"](x+Math.cos(ang)*r,y+Math.sin(ang)*r);}
+    ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+  }
+
+  function draw(){
+    var size=cv.clientWidth||400, dpr=window.devicePixelRatio||1;
+    cv.width=cv.height=Math.round(size*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size,size);
+    var c=size/2, rim=Math.max(14,size*0.034), R=c-rim-6, n=songs.length;
+    ctx.beginPath(); ctx.arc(c,c,R+rim/2,0,TAU); ctx.lineWidth=rim+4; ctx.strokeStyle="#12301b"; ctx.stroke();
+    var nb=44, step=Math.floor(rot*8);
+    for(var b=0;b<nb;b++){
+      var ba=b*TAU/nb, lit=((b+step)%2+2)%2===0;
+      ctx.beginPath(); ctx.arc(c+Math.cos(ba)*(R+rim/2),c+Math.sin(ba)*(R+rim/2),rim*0.2,0,TAU);
+      ctx.shadowColor="#ffd877"; ctx.shadowBlur=lit?12:0; ctx.fillStyle=lit?"#ffe08a":"#9c7330"; ctx.fill(); ctx.shadowBlur=0;
+    }
+    if(!n){
+      ctx.beginPath(); ctx.arc(c,c,R,0,TAU); ctx.fillStyle="#f3ead8"; ctx.fill();
+      ctx.fillStyle="#8f1823"; ctx.textAlign="center"; ctx.font="italic 700 20px 'Playfair Display',Georgia,serif"; ctx.fillText("Tambah lagu dulu",c,c+6); return;
+    }
+    var a=TAU/n;
+    for(var i=0;i<n;i++){
+      var s=rot+i*a-Math.PI/2, p=pal(i,n);
+      ctx.beginPath(); ctx.moveTo(c,c); ctx.arc(c,c,R,s,s+a); ctx.closePath();
+      ctx.fillStyle=p.bg; ctx.fill(); ctx.lineWidth=1.5; ctx.strokeStyle="#0f2415"; ctx.stroke();
+      ctx.save(); ctx.translate(c,c); ctx.rotate(s+a/2);
+      var fs=Math.min(17,Math.max(10,a*R*0.3)), maxW=R*0.72, t=songs[i];
+      ctx.font="700 "+fs+"px Montserrat,system-ui,sans-serif";
+      while(fs>9&&ctx.measureText(t).width>maxW){fs-=1; ctx.font="700 "+fs+"px Montserrat,system-ui,sans-serif";}
+      while(t.length>1&&ctx.measureText(t).width>maxW){t=t.slice(0,-1);}
+      if(t!==songs[i])t=t.replace(/\s+$/,"")+"…";
+      ctx.fillStyle=p.fg; ctx.textAlign="right"; ctx.textBaseline="middle"; ctx.fillText(t,R-14,0); ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(c,c,R,0,TAU); ctx.lineWidth=3; ctx.strokeStyle="#e8b04a"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(c,c,R*0.16,0,TAU); ctx.fillStyle="#12301b"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle="#e8b04a"; ctx.stroke();
+    ctx.shadowColor="#ffd877"; ctx.shadowBlur=16; star(c,c+1,R*0.12,R*0.05,"#ffe08a"); ctx.shadowBlur=0;
+  }
+
+  function render(){
+    $count.textContent=songs.length; $list.innerHTML="";
+    if(!songs.length){var e=document.createElement("li"); e.className="empty"; e.textContent="Belum ada lagu. Ketik judul di atas lalu tekan Tambah."; $list.appendChild(e);}
+    songs.forEach(function(t,i){
+      var li=document.createElement("li"), d=document.createElement("span"), s=document.createElement("span"), b=document.createElement("button");
+      d.className="dot"; d.style.background=pal(i,songs.length).bg; s.className="t"; s.textContent=(findFor(t)?"♪ ":"")+t;
+      b.type="button"; b.textContent="✕"; b.setAttribute("aria-label","Hapus "+t); b.disabled=spinning;
+      b.addEventListener("click",function(){if(spinning)return; songs.splice(i,1); save(); render();});
+      li.appendChild(d); li.appendChild(s); li.appendChild(b); $list.appendChild(li);
+    });
+    hint(); $spin.disabled=spinning||songs.length<2;
+    $spin.title=songs.length<2?"Tambah minimal 2 lagu":"";
+    draw();
+  }
+
+  function add(text){
+    String(text).split(/[\n;]+/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(p){if(songs.length<MAX)songs.push(p.slice(0,80));});
+    save(); render();
+  }
+  function showResult(t){
+    $res.className="result hit"; $res.innerHTML="";
+    var sm=document.createElement("small"), st=document.createElement("strong");
+    sm.textContent="Lagu terpilih"; st.textContent=t; $res.appendChild(sm); $res.appendChild(st);
+    var hit=findFor(t);
+    if(hit){playHit(hit,sm);}
+    else{var lk=document.createElement("a"); lk.className="lnk"; lk.href="https://www.youtube.com/results?search_query="+encodeURIComponent(t+" lagu natal"); lk.target="_blank"; lk.rel="noopener"; lk.textContent="Belum ada file audio. Cari di YouTube"; $res.appendChild(lk);}
+  }
+
+  function spin(){
+    var n=songs.length; if(spinning||n<2)return;
+    spinning=true; render(); $res.className="result"; $res.innerHTML="<small>Memutar…</small>";
+    cEnd=0; tok++; au.volume=1; au.pause(); au.src=SILENT; var up=au.play(); if(up&&up.catch)up.catch(function(){});
+    var a=TAU/n, idx=Math.floor(Math.random()*n), r=0.15+Math.random()*0.7;
+    var base=-(idx+r)*a, delta=(((base-rot)%TAU)+TAU)%TAU+TAU*(5+Math.floor(Math.random()*3));
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dur=reduce?600:5600, start=rot, t0=performance.now(), picked=songs[idx];
+    function step(now){
+      var p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,4);
+      rot=start+delta*e; draw();
+      if(p<1){requestAnimationFrame(step);return;}
+      rot=rot%TAU; spinning=false; showResult(picked);
+      if(removeAfter){songs.splice(idx,1); save();}
+      render();
+    }
+    requestAnimationFrame(step);
+  }
+
+  document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault(); if($inp.value.trim()){add($inp.value); $inp.value="";}});
+  $inp.addEventListener("paste",function(ev){var t=(ev.clipboardData||window.clipboardData).getData("text"); if(/\n/.test(t.trim())){ev.preventDefault(); add(t);}});
+  $spin.addEventListener("click",spin);
+  $rm.addEventListener("change",function(){removeAfter=$rm.checked; save();});
+  $clear.addEventListener("click",function(){
+    if(spinning)return;
+    if(!clearTimer){$clear.textContent="Yakin hapus semua?"; clearTimer=setTimeout(function(){clearTimer=null; $clear.textContent="Hapus semua";},3000); return;}
+    clearTimeout(clearTimer); clearTimer=null; $clear.textContent="Hapus semua";
+    songs=[]; save(); $res.className="result"; $res.innerHTML=IDLE; render();
+  });
+  window.addEventListener("resize",draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  load(); $rm.checked=removeAfter; $ch.checked=chorusOn; $cl.value=String(clen); render(); loadLib();
+})();
+</script>
+</body>
+</html>
