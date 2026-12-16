@@ -84,6 +84,19 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
 .setrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.88rem}
 .panel select{font:inherit;color:var(--cream);background:rgba(255,255,255,.09);border:1px solid rgba(248,239,220,.3);border-radius:8px;padding:4px 8px}
 .panel option{color:#12301b}
+.sbtn{background:none;border:1px solid rgba(248,239,220,.45);color:var(--cream);border-radius:999px;padding:8px 18px;font-size:.88rem}
+.exitbtn{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;background:rgba(10,26,15,.8);color:var(--cream);border:1px solid rgba(232,176,74,.5);border-radius:999px;padding:6px 14px;font-size:.82rem;opacity:0;transition:opacity .3s}
+.present .exitbtn{display:block}
+.exitbtn.show,.exitbtn:focus-visible{opacity:1}
+.present .paper,.present .panel,.present .foot,.present .sbtn,.present .mrow,.present .lnk{display:none}
+.present .result audio{display:none}
+.present .result.needplay audio{display:block}
+.present .photo{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 16px;margin:0}
+.present .grid{grid-template-columns:1fr;width:100%}
+.present .stage{gap:14px}
+.present .wheelbox{max-width:min(100%,60vh)}
+.present .result{max-width:min(100%,760px)}
+.present .result strong{font-size:clamp(1.8rem,5vw,3rem)}
 .foot{max-width:1040px;margin:30px auto 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem}
 .foot .v{text-align:right;max-width:38ch;font-family:"Playfair Display",Georgia,serif;font-size:.85rem}
 @media (max-width:620px){.foot .v{text-align:left}}
@@ -117,6 +130,8 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
       </div>
       <button class="spin" id="spin">Putar roda</button>
       <div class="result" id="result" aria-live="polite"><small>Lagu terpilih akan muncul di sini.</small></div>
+      <button class="sbtn" id="present" type="button">Mode share screen</button>
+      <button class="exitbtn" id="exit" type="button">✕ Keluar mode share</button>
     </div>
     <div class="panel">
       <h2>Daftar lagu (<span id="count">0</span>)</h2>
@@ -192,7 +207,7 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
         au.onloadedmetadata=null; if(cStart>au.duration-5)cStart=0;
         try{au.currentTime=cStart;}catch(e){}
         cEnd=chorusOn?cStart+clen:0; label();
-        var pp=au.play(); if(pp&&pp.catch)pp.catch(function(){sm.textContent="Lagu terpilih - tekan play untuk memutar";});
+        var pp=au.play(); if(pp&&pp.catch)pp.catch(function(){sm.textContent="Lagu terpilih - tekan play untuk memutar"; $res.classList.add("needplay");});
       };
       au.load();
     }
@@ -313,6 +328,28 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:.88rem}
   });
   window.addEventListener("resize",draw);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  var $pr=document.getElementById("present"), $ex=document.getElementById("exit"), uiT=null;
+  function isPresent(){return document.body.classList.contains("present");}
+  function showUi(){$ex.classList.add("show"); clearTimeout(uiT); uiT=setTimeout(function(){$ex.classList.remove("show");},2800);}
+  function setPresent(on){
+    document.body.classList.toggle("present",on);
+    try{
+      if(on&&document.documentElement.requestFullscreen){var fp=document.documentElement.requestFullscreen(); if(fp&&fp.catch)fp.catch(function(){});}
+      else if(!on&&document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen();}
+    }catch(e){}
+    if(on)showUi();
+    window.scrollTo(0,0); setTimeout(draw,60);
+  }
+  $pr.addEventListener("click",function(){setPresent(true);});
+  $ex.addEventListener("click",function(){setPresent(false);});
+  document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&isPresent())setPresent(false); else setTimeout(draw,60);});
+  document.addEventListener("mousemove",function(){if(isPresent())showUi();});
+  document.addEventListener("touchstart",function(){if(isPresent())showUi();});
+  document.addEventListener("keydown",function(e){
+    if(!isPresent())return;
+    if(e.key==="Escape"){setPresent(false);}
+    else if(e.code==="Space"&&!/^(BUTTON|AUDIO|INPUT|SELECT)$/.test(e.target.tagName)){e.preventDefault(); spin();}
+  });
   load(); $rm.checked=removeAfter; $ch.checked=chorusOn; $cl.value=String(clen); render(); loadLib();
 })();
 </script>
